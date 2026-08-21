@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Himpunan Masyarakat Mahasiswa Jurusan Teknik Mesin, Universitas Bung Hatta</title>
+  <meta name="description" content="Aplikasi pemasang foto Twibbon PKKMB 2026 oleh Himpunan Masyarakat Mahasiswa Jurusan Teknik Mesin, Universitas Bung Hatta.">
+  <meta name="theme-color" content="#0a0d16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-group">
+        <div class="brand-logos">
+          <img src="assets/logo_ubh.png" alt="Logo UBH" class="nav-logo" title="Universitas Bung Hatta">
+          <img src="assets/logo_hmm.png" alt="Logo HMM-JTM UBH" class="nav-logo" title="Himpunan Masyarakat Mahasiswa Jurusan Teknik Mesin">
+          <img src="assets/logo_m_solver.png" alt="Logo M Solver" class="nav-logo" title="Solidarity M Forever">
+        </div>
+        <div class="brand-titles">
+          <h1 class="brand-title">HMM-JTM UBH <span class="badge-year">2026</span></h1>
+          <p class="brand-subtitle">Himpunan Masyarakat Mahasiswa Jurusan Teknik Mesin, Universitas Bung Hatta</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="btn-icon" title="Ganti Tema" aria-label="Ganti Tema">
+          <svg class="icon sun-icon" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon moon-icon" viewBox="0 0 24 24" width="20" height="20"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="currentColor"/></svg>
+        </button>
+        <button id="helpModalBtn" class="btn btn-secondary btn-sm" aria-label="Panduan">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+          <span>Panduan</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="app-main">
+    <div class="main-container">
+      
+      <!-- Left Column: Canvas Stage -->
+      <section class="canvas-section">
+        <div class="stage-card">
+          <div class="stage-header">
+            <div class="stage-info">
+              <!-- Web Created by KIFLI Link to Instagram @zalkii.syhrll6 -->
+              <a href="https://www.instagram.com/zalkii.syhrll6" target="_blank" rel="noopener noreferrer" class="creator-badge" title="Buka Instagram @zalkii.syhrll6">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span>Web Created by KIFLI</span>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" class="creator-arrow"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+            <div class="stage-badges">
+              <span class="badge" id="canvasResolutionBadge">819 × 1024 px</span>
+            </div>
+          </div>
+
+          <!-- Canvas Container -->
+          <div class="canvas-wrapper" id="canvasWrapper">
+            <canvas id="twibbonCanvas" width="819" height="1024"></canvas>
+
+            <!-- Floating Quick Zoom & Reset Controls with Precise Distinct SVG Icons -->
+            <div class="floating-canvas-controls">
+              <!-- Zoom Out (Perkecil) -->
+              <button class="float-btn" id="canvasZoomOutBtn" title="Perkecil Foto (Zoom Out)" aria-label="Zoom Out">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10.5" cy="10.5" r="6.5"/>
+                  <line x1="21" y1="21" x2="15.2" y2="15.2"/>
+                  <line x1="7.5" y1="10.5" x2="13.5" y2="10.5"/>
+                </svg>
+              </button>
+              
+              <!-- Center Target / Crosshair (Pusatkan ke Tengah Gear) -->
+              <button class="float-btn" id="canvasCenterBtn" title="Posisikan ke Tengah Gear (Crosshair)" aria-label="Pusatkan">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="7"/>
+                  <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+                  <line x1="12" y1="2" x2="12" y2="5"/>
+                  <line x1="12" y1="19" x2="12" y2="22"/>
+                  <line x1="2" y1="12" x2="5" y2="12"/>
+                  <line x1="19" y1="12" x2="22" y2="12"/>
+                </svg>
+              </button>
+              
+              <!-- Zoom In (Perbesar) -->
+              <button class="float-btn" id="canvasZoomInBtn" title="Perbesar Foto (Zoom In)" aria-label="Zoom In">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10.5" cy="10.5" r="6.5"/>
+                  <line x1="21" y1="21" x2="15.2" y2="15.2"/>
+                  <line x1="10.5" y1="7.5" x2="10.5" y2="13.5"/>
+                  <line x1="7.5" y1="10.5" x2="13.5" y2="10.5"/>
+                </svg>
+              </button>
+              
+              <div class="float-divider"></div>
+              
+              <!-- Rotate Left 90° -->
+              <button class="float-btn" id="canvasRotateLeftBtn" title="Putar Kiri 90°" aria-label="Putar Kiri">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/>
+                  <polyline points="3 3 3 8 8 8"/>
+                </svg>
+              </button>
+              
+              <!-- Rotate Right 90° -->
+              <button class="float-btn" id="canvasRotateRightBtn" title="Putar Kanan 90°" aria-label="Putar Kanan">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 11-9-9 9.75 9.75 0 016.74 2.74L21 8"/>
+                  <polyline points="21 3 21 8 16 8"/>
+                </svg>
+              </button>
+              
+              <!-- Mirror Flip Horizontal -->
+              <button class="float-btn" id="canvasFlipHBtn" title="Cermin Horizontal (Flip)" aria-label="Cermin">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="7 4 3 12 7 20"/>
+                  <polyline points="17 4 21 12 17 20"/>
+                  <line x1="12" y1="2" x2="12" y2="22" stroke-dasharray="2 2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Action Bar for Download -->
+          <div class="stage-footer">
+            <div class="export-options">
+              <div class="select-group">
+                <label for="exportFormatSelect">Format:</label>
+                <select id="exportFormatSelect" class="form-select">
+                  <option value="png" selected>PNG (Kualitas Terbaik)</option>
+                  <option value="jpeg">JPG (Ukuran Ringan)</option>
+                </select>
+              </div>
+              <div class="select-group">
+                <label for="exportScaleSelect">Resolusi:</label>
+                <select id="exportScaleSelect" class="form-select">
+                  <option value="1">Standar (819 × 1024)</option>
+                  <option value="1.5">HD+ (1228 × 1536)</option>
+                  <option value="2" selected>Ultra HD (1638 × 2048)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="export-actions">
+              <button id="copyImageBtn" class="btn btn-secondary" title="Salin Gambar ke Clipboard">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                <span>Salin</span>
+              </button>
+              <button id="downloadTwibbonBtn" class="btn btn-primary btn-glow">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Unduh Foto Twibbon</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Control Deck & Customization Tabs -->
+      <section class="controls-section">
+        <div class="controls-card">
+          
+          <!-- Simplified 2 Navigation Tabs -->
+          <div class="tab-nav" role="tablist">
+            <button class="tab-btn active" data-tab="tab-photo" role="tab" id="btnTabPhoto">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Foto & Posisi</span>
+            </button>
+            <button class="tab-btn" data-tab="tab-caption" role="tab" id="btnTabCaption">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              <span>Caption IG</span>
+            </button>
+          </div>
+
+          <!-- Tab Content 1: Upload, Geser Foto (D-Pad), Zoom & Posisi -->
+          <div class="tab-content active" id="tab-photo">
+            
+            <!-- Native Mobile File Upload Box -->
+            <label class="upload-dropzone" for="userPhotoInput" id="uploadDropzone">
+              <input type="file" id="userPhotoInput" accept="image/*" class="file-input-native">
+              <div class="dropzone-icon">
+                <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <h3 class="dropzone-title">Pilih Foto Mahasiswa Baru</h3>
+              <p class="dropzone-desc">Ketuk di sini untuk membuka galeri foto atau kamera HP Anda</p>
+              
+              <div class="dropzone-actions">
+                <span class="btn btn-primary btn-sm btn-browse-label">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  Buka Galeri Foto / HP
+                </span>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnSamplePhoto" title="Coba dengan foto contoh">
+                  Gunakan Foto Demo
+                </button>
+              </div>
+            </label>
+
+            <!-- Fitur Geser Foto (D-Pad Kontrol Arah) -->
+            <div class="control-group dpad-control-box">
+              <div class="control-header">
+                <label>Geser Posisi Foto</label>
+                <span class="dpad-hint">Tekan tombol arah di bawah</span>
+              </div>
+              
+              <div class="dpad-wrapper">
+                <div class="dpad-grid">
+                  <button type="button" class="dpad-btn dpad-up" id="btnMoveUp" title="Geser ke Atas" aria-label="Geser ke Atas">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                  </button>
+                  <button type="button" class="dpad-btn dpad-left" id="btnMoveLeft" title="Geser ke Kiri" aria-label="Geser ke Kiri">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button type="button" class="dpad-btn dpad-center" id="btnCenterPhoto" title="Posisikan ke Tengah Gear" aria-label="Posisikan Tengah">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                      <circle cx="12" cy="12" r="7"/>
+                      <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+                      <line x1="12" y1="2" x2="12" y2="5"/>
+                      <line x1="12" y1="19" x2="12" y2="22"/>
+                      <line x1="2" y1="12" x2="5" y2="12"/>
+                      <line x1="19" y1="12" x2="22" y2="12"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="dpad-btn dpad-right" id="btnMoveRight" title="Geser ke Kanan" aria-label="Geser ke Kanan">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <button type="button" class="dpad-btn dpad-down" id="btnMoveDown" title="Geser ke Bawah" aria-label="Geser ke Bawah">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                </div>
+
+                <div class="dpad-actions">
+                  <button type="button" class="btn btn-action btn-sm" id="btnFitCircle">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+                    <span>Pas ke Gear</span>
+                  </button>
+                  <button type="button" class="btn btn-action btn-sm" id="btnFlipH">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="8 4 4 12 8 20"/><polyline points="16 4 20 12 16 20"/></svg>
+                    <span>Cermin Foto</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sizing & Rotation Controls -->
+            <div class="control-group">
+              <div class="control-header">
+                <label for="zoomSlider">Ukuran Foto (Zoom)</label>
+                <span class="value-display" id="zoomValue">100%</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="btn-step" id="btnZoomMinus" aria-label="Zoom Minus">−</button>
+                <input type="range" id="zoomSlider" min="20" max="300" value="100" class="range-slider">
+                <button type="button" class="btn-step" id="btnZoomPlus" aria-label="Zoom Plus">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label for="rotateSlider">Rotasi Foto</label>
+                <span class="value-display" id="rotateValue">0°</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="btn-step" id="btnRotateReset" aria-label="Reset Rotasi">0°</button>
+                <input type="range" id="rotateSlider" min="-180" max="180" value="0" class="range-slider">
+                <button type="button" class="btn-step" id="btnRotate90" aria-label="Putar 90">+90°</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Tab Content 2: Caption Generator -->
+          <div class="tab-content" id="tab-caption">
+            <div class="caption-generator-box">
+              <div class="caption-header">
+                <div>
+                  <h3 class="caption-title">Teks Caption Instagram</h3>
+                  <p class="caption-subtitle">Format siap salin untuk postingan Instagram & medsos</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btnCopyCaption">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  <span>Salin Caption</span>
+                </button>
+              </div>
+
+              <div class="caption-customizer">
+                <div class="input-row">
+                  <div class="input-group">
+                    <label for="captionName">Nama Lengkap Mahasiswa:</label>
+                    <input type="text" id="captionName" placeholder="Contoh: Syahrul Wazalkifli" class="form-input form-input-sm">
+                  </div>
+                  <div class="input-group">
+                    <label for="captionAddress">Alamat Asal / Daerah:</label>
+                    <input type="text" id="captionAddress" placeholder="Contoh: Padang" class="form-input form-input-sm">
+                  </div>
+                </div>
+
+                <div class="input-group" style="margin-top: 8px;">
+                  <label for="captionMotivation">Motivasi Masuk Teknik Mesin: <span class="label-prefix-hint">(Awalan: "Motivasi saya masuk teknik mesin adalah...")</span></label>
+                  <textarea id="captionMotivation" class="form-input form-input-sm" rows="3" placeholder="Lanjutkan alasan atau motivasi kamu masuk Teknik Mesin di sini..."></textarea>
+                </div>
+              </div>
+
+              <div class="caption-textarea-wrap">
+                <label class="section-label" style="margin-bottom: 4px; display: block;">Hasil Teks Siap Salin:</label>
+                <textarea id="captionTextArea" class="caption-textarea" readonly rows="12"></textarea>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Academic Information Banner -->
+        <div class="info-card">
+          <div class="info-card-header">
+            <span class="info-tag">Identitas & Logo Resmi</span>
+            <a href="https://www.instagram.com/Himpunan_Mesin_UBH" target="_blank" class="ig-link">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>@Himpunan_Mesin_UBH</span>
+            </a>
+          </div>
+          <div class="logo-strip">
+            <div class="logo-item" title="Universitas Bung Hatta">
+              <img src="assets/logo_ubh.png" alt="UBH Logo">
+              <span>Universitas Bung Hatta</span>
+            </div>
+            <div class="logo-item" title="HMM-JTM UBH">
+              <img src="assets/logo_hmm.png" alt="HMM-JTM UBH Logo">
+              <span>HMM-JTM UBH</span>
+            </div>
+            <div class="logo-item" title="Solidarity M Forever">
+              <img src="assets/logo_m_solver.png" alt="M Solver Logo">
+              <span>Solidarity Forever</span>
+            </div>
+          </div>
+          <p class="info-card-body">
+            <strong>Solidarity Forever || Teknik Mesin 26 || STRONG!</strong><br>
+            Himpunan Masyarakat Mahasiswa Jurusan Teknik Mesin, Universitas Bung Hatta.
+          </p>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Photo Selection & Confirmation Modal -->
+  <div class="modal-backdrop" id="photoConfirmModal">
+    <div class="modal-dialog photo-confirm-dialog">
+      <div class="modal-header">
+        <h3>Konfirmasi Pilihan Foto</h3>
+        <button type="button" class="modal-close" id="btnClosePhotoConfirm">&times;</button>
+      </div>
+      <div class="modal-body text-center">
+        <div class="photo-confirm-card">
+          <div class="photo-preview-box">
+            <img id="photoConfirmPreviewImg" src="" alt="Pratinjau Foto Terpilih" class="photo-confirm-img">
+            <div class="check-badge-overlay">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+          <p class="photo-confirm-name" id="photoConfirmFileName">Foto Mahasiswa Terpilih</p>
+          <p class="photo-confirm-desc">Apakah ini foto yang ingin Anda pasang ke dalam Twibbon?</p>
+        </div>
+      </div>
+      <div class="modal-footer photo-confirm-footer">
+        <button type="button" class="btn btn-secondary" id="btnCancelPhotoConfirm">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          <span>Pilih Ulang</span>
+        </button>
+        <button type="button" class="btn btn-confirm-green btn-glow-green" id="btnAcceptPhotoConfirm">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>✓ Pasang Foto Ini</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Download & Preview Modal -->
+  <div class="modal-backdrop" id="downloadModal">
+    <div class="modal-dialog download-modal-dialog">
+      <div class="modal-header">
+        <h3>Hasil Foto Twibbon Anda</h3>
+        <button type="button" class="modal-close" id="btnCloseDownloadModal">&times;</button>
+      </div>
+      <div class="modal-body text-center">
+        <div class="download-img-container">
+          <img id="downloadResultImg" src="" alt="Twibbon Result" class="download-preview-img">
+        </div>
+        <div class="mobile-save-guide">
+          <div class="guide-badge">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            <span>Petunjuk Simpan di HP:</span>
+          </div>
+          <p>Jika unduhan otomatis tidak muncul, <strong>tekan & tahan gambar di atas</strong> lalu pilih <strong>"Simpan Gambar" (Save Image)</strong> ke Galeri HP Anda.</p>
+        </div>
+      </div>
+      <div class="modal-footer download-modal-footer">
+        <button type="button" class="btn btn-secondary" id="btnShareNative" style="display: none;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Bagikan / Simpan</span>
+        </button>
+        <a id="btnDirectDownloadLink" href="#" download="" class="btn btn-primary btn-glow" target="_blank">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Unduh File</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help & Guide Modal (Auto-pops up on first visit) -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Panduan Memasang Foto Twibbon</h3>
+        <button type="button" class="modal-close" id="btnCloseHelpModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div class="step-desc">
+            <h4>Pilih Foto Mahasiswa</h4>
+            <p>Ketuk kotak <strong>"Pilih Foto Mahasiswa Baru"</strong> untuk memilih foto dari galeri HP atau kamera.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div class="step-desc">
+            <h4>Geser & Atur dengan Tombol Arah</h4>
+            <p>Gunakan tombol panah <strong>Atas, Bawah, Kiri, Kanan</strong> untuk menggeser posisi foto secara presisi di dalam roda gigi.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div class="step-desc">
+            <h4>Unduh & Salin Caption</h4>
+            <p>Tekan <strong>"Unduh Foto Twibbon"</strong> dan buka tab <strong>Caption IG</strong> untuk menyalin teks postingan Instagram.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="btnDismissHelp">Mengerti & Mulai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
